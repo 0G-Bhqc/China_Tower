@@ -38,6 +38,8 @@ scripts/*
 !scripts/build-final-html.mjs
 !scripts/verify-final-html.mjs
 !scripts/shot-screenshots.mjs
+!scripts/shot-judge.mjs
+!scripts/shot-judge.test.mjs
 
 # Editor / temp backups
 *.bak.*
