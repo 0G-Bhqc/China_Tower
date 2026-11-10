@@ -13,7 +13,8 @@ const PAVILIONS = ['yueyang', 'huanghe', 'tengwang'];
 
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const browser = await chromium.launch({
-  executablePath: existsSync(EDGE) ? EDGE : undefined,
+  executablePath: process.env.CHINA_TOWER_CHROMIUM_EXECUTABLE
+    || (existsSync(EDGE) ? EDGE : undefined),
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'],
 });
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
@@ -49,7 +50,8 @@ async function settle(expectedId) {
   await page.waitForTimeout(500);
   const state = await readState();
   const diag = state.diag ?? {};
-  const visibleStatus = await page.locator('#status').textContent().catch(() => '');
+  const status = page.locator('#status');
+  const visibleStatus = await status.isVisible() ? await status.textContent() : '';
   const judgment = judgeDiagnostics({
     mode,
     ready: state.ready,
@@ -89,11 +91,11 @@ for (const id of PAVILIONS) {
 }
 
 console.log('rapid switch');
-for (const id of [...PAVILIONS, 'yueyang']) {
-  arm();
-  await page.click(`[data-pavilion="${id}"]`);
-  await capture(`switch-${id}`, id);
-}
+arm();
+await page.locator('[data-pavilion="huanghe"]').click();
+await page.locator('[data-pavilion="tengwang"]').click();
+await page.locator('[data-pavilion="yueyang"]').click();
+await capture('rapid-switch-yueyang', 'yueyang');
 
 await browser.close();
 if (failed) {

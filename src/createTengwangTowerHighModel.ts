@@ -314,6 +314,11 @@ function calibratedMaterial(source: THREE.Material): THREE.Material {  // Always
   clone.opacity = 1;
   clone.depthWrite = true;
   if (clone instanceof THREE.MeshStandardMaterial || clone instanceof THREE.MeshPhysicalMaterial) {
+    // The web master exports two base-color maps with texCoord = UINT32_MAX
+    // and no UV attributes. Three's shader only declares uv through uv3.
+    if (clone.map && ![0, 1, 2, 3].includes(clone.map.channel)) {
+      clone.map = null;
+    }
     clone.roughness = Math.min(clone.roughness, 0.5);
     clone.metalness = Math.min(clone.metalness, 0.05);
     if (clone instanceof THREE.MeshPhysicalMaterial) {
