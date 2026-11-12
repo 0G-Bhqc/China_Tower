@@ -19,11 +19,12 @@ const TEXTURE_SLOTS: string[] = [
  * (e.g. the procedural relief maps reused across tower re-entries) and are
  * skipped so a re-entry finds them alive.
  */
-export function disposeObjectDeep(root: THREE.Object3D): void {
+export function disposeObjectDeep(root: THREE.Object3D | readonly THREE.Object3D[]): void {
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
   const textures = new Set<THREE.Texture>();
-  root.traverse((object) => {
+  const roots: readonly THREE.Object3D[] = root instanceof THREE.Object3D ? [root] : root;
+  for (const scene of roots) scene.traverse((object) => {
     if (!(object instanceof THREE.Mesh)) return;
     if (object.geometry) geometries.add(object.geometry);
     const sourceMaterials = Array.isArray(object.material) ? object.material : [object.material];

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-11T08:49:37.262Z",
+  "deployment": {
+    "entry": "china-towers.html",
+    "basePath": "/",
+    "mode": "directory-deployment",
+    "runtimeAssetPolicy": "Verified GLBs are fetched on demand from <basePath>/assets; this package is not an offline single HTML file."
+  },
+  "entryAssets": {
+    "script": "/assets/index-1XVBQ8GJ.js",
+    "stylesheet": "/assets/index-zhKy0Mdt.css"
+  },
+  "files": [
+    {
+      "path": "assets/.asset-pack-v1.ok",
+      "bytes": 75,
+      "sha256": "574f04e070f83ee5aabe2e35043b6308f33724f7a61f483e4e5a6b77664fe32b"
+    },
+    {
+      "path": "assets/bird/stork.glb",
+      "bytes": 76852,
+      "sha256": "60ca9355daaddeab33d93d6856d99c12b7ed086f989bf1a1ba288f7e96e1559b"
+    },
+    {
+      "path": "assets/createHuangheTowerHighModel-TcjJP3X0.js",
+      "bytes": 2534,
+      "sha256": "2759a588ea94de6e24f4c88e015f15b40401b82604444d66ce08417584e801f6"
+    },
+    {
+      "path": "assets/createTengwangTowerHighModel-CfvVGbJn.js",
+      "bytes": 38044,
+      "sha256": "c0d7b9f4aaf44a0c8a471d0b9eb4942e7c5ef40d3bf12f18cd3e6bf8aa9c1f72"
+    },
+    {
+      "path": "assets/createYueyangTowerNativeModel-DxHAJus6.js",
+      "bytes": 2519,
+      "sha256": "7a7260b196025f160470b96f4d0198d31a7189e47b3992777b1f474601282216"
+    },
+    {
+      "path": "assets/draco/draco_decoder.wasm",
+      "bytes": 192420,
+      "sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac"
+    },
+    {
+      "path": "assets/draco/draco_wasm_wrapper.js",
+      "bytes": 58456,
+      "sha256": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6"
+    },
+    {
+      "path": "assets/hdri/lakeside_dawn.hdr",
+      "bytes": 6259734,
+      "sha256": "6ecb21a1277c99eb177c7adf5254e4e1810d2528b9dc07cf568585d999c3bab6"
+    },
+    {
+      "path": "assets/hdri/qwantani_dusk_2_puresky.hdr",
+      "bytes": 4612798,
+      "sha256": "440d1b5d29c79bea0985a13777642df6829e80399602a9d5f39bc20203ae6d1b"
+    },
+    {
+      "path": "assets/hdri/shanghai_riverside.hdr",
+      "bytes": 6407854,
+      "sha256": "2d555d8f0529a000ee9ebcb72b0b7b08d55aad05eff8f1c55e047ce3b9129cf0"
+    },
+    {
+      "path": "assets/huanghe-main-tower-highmodel.glb",
+      "bytes": 73981736,
+      "sha256": "78772bc6ca1e47c1fd7622ccfbb9d3952958c4a446c905f3ba9fc5d9aa8e5aeb"
+    },
+    {
+      "path": "assets/huanghe-main-tower-lod1.glb",
+      "bytes": 62489364,
+      "sha256": "9042a09da4852cbe55a417e306a98e04bc7daebf1d749df0a70a17df3e6c7000"
+    },
+    {
+      "path": "assets/huanghe-main-tower-lod2.glb",
+      "bytes": 41504396,
+      "sha256": "5113e7706b92439b7abd1db2a099ee1bf1c263d5842a73d57a415b3c032c66d5"
+    },
+    {
+      "path": "assets/index-1XVBQ8GJ.js",
+      "bytes": 963181,
+      "sha256": "d0ae8c34cb88f1a5377789507e96b598180536fcd3ae43b936a2d8080b0e9584"
+    },
+    {
+      "path": "assets/index-zhKy0Mdt.css",
+      "bytes": 19199,
+      "sha256": "31f18a401351992ff0ef1c333d811152120150765b9849d5c8dcc1a500337fac"
+    },
+    {
+      "path": "assets/pavilion-assets.manifest.json",
+      "bytes": 15235,
+      "sha256": "842797f2ae52dc7dca0807e238f37eed98df2962f43f89802b7e1e80fb15109e"
+    },
+    {
+      "path": "assets/scene-pack/huanghe-environment.glb",
+      "bytes": 3436436,
+      "sha256": "9d80fe71c825e570948b09b214d507c63af6c2095d9d78c526317a273c763f21"
+    },
+    {
+      "path": "assets/semanticRelief-NGbmWFMH.js",
+      "bytes": 7264,
+      "sha256": "427520c9de9220293a43bc3f3175395247df729ad75f14edb9973d4fc07bd3c4"
+    },
+    {
+      "path": "assets/tengwang-high-precision/tengwang-master-web.glb",
+      "bytes": 84234016,
+      "sha256": "57b60014ca133cf338d383a334fe83ddd0f8f4cae502d826d3fc58e07f015aac"
+    },
+    {
+      "path": "assets/tengwang-main-tower-highmodel.glb",
+      "bytes": 24081960,
+      "sha256": "71f1a5dcc9cd421679c16dd5aabb525585cdb4bc2d65046e21ef44a35223f5bd"
+    },
+    {
+      "path": "assets/tengwang-main-tower-lod1.glb",
+      "bytes": 8894000,
+      "sha256": "33bd352f3a7847b284a594d43e65bc3ef94afd9a76f2adeeaf4d9cd9d290c184"
+    },
+    {
+      "path": "assets/tengwang-main-tower-lod2.glb",
+      "bytes": 7559640,
+      "sha256": "8c4ca0a3c6f252d5f01bfd77d1ebf2488f26da4859164bb683ddbe8202747a51"
+    },
+    {
+      "path": "assets/tengwang-roof-tiles-2.png",
+      "bytes": 114276,
+      "sha256": "dc68e538e5f0f23cd6b8ad18adfccc94d6f77e2af2720d54c4b30130e5bb35fe"
+    },
+    {
+      "path": "assets/tengwang-roof-tiles.png",
+      "bytes": 114276,
+      "sha256": "dc68e538e5f0f23cd6b8ad18adfccc94d6f77e2af2720d54c4b30130e5bb35fe"
+    },
+    {
+      "path": "assets/yueyang-architectural-lod.glb",
+      "bytes": 24278972,
+      "sha256": "cf49502df431b7e40bc34d62576e938f0a9ba756aabb984f82e923fe20a18884"
+    },
+    {
+      "path": "assets/yueyang-architectural-lod1.glb",
+      "bytes": 9140308,
+      "sha256": "0688c32e93e1b0d90ac1de12de8494531de051a91966fa54f32a3f7669a74eb3"
+    },
+    {
+      "path": "assets/yueyang-architectural-lod2.glb",
+      "bytes": 8716772,
+      "sha256": "4a8822b924ed34211dd3f88f3912a684731d8b5a60dcc6f94ea6c235889204c6"
+    },
+    {
+      "path": "china-towers.html",
+      "bytes": 12079,
+      "sha256": "1a98387d0781017dc4a2342c0dcf38d59c52fea69d6d5b7d37679ef8c698c15b"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 280,
+      "sha256": "06aea3e9bf6148f6f03f3431c2beb04cd5b31dc56ced8a7f35fa5add1ab9fac1"
+    },
+    {
+      "path": "index.html",
+      "bytes": 12079,
+      "sha256": "1a98387d0781017dc4a2342c0dcf38d59c52fea69d6d5b7d37679ef8c698c15b"
+    }
+  ]
+}

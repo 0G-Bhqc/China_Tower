@@ -1,0 +1,383 @@
+{
+  "url": "http://127.0.0.1:5192/?interactive=1&pavilion=yueyang&quality=mobile&lod=lod2&noadapt=1",
+  "cycles": 1,
+  "browserVersion": "156.0.8078.80",
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "warmup": [
+    {
+      "id": "yueyang",
+      "elapsedMs": 6091,
+      "diagnostics": {
+        "activeId": "yueyang",
+        "modelName": "yueyang-highmodel-root",
+        "runtimeLod": "lod2",
+        "ready": true,
+        "loadError": false,
+        "degraded": false,
+        "failureReason": null,
+        "assetState": "ready",
+        "partCount": 715,
+        "selectedPart": null,
+        "explodedAmount": 0,
+        "qualityProfile": "mobile",
+        "pixelRatioCap": 1,
+        "appliedPixelRatio": 1,
+        "adaptiveLevel": 0,
+        "shadowMapSize": 768,
+        "shadowTechnique": "pcf",
+        "shadowRadius": 1,
+        "shadowBlurSamples": 4,
+        "toneMappingExposure": 0.98,
+        "environmentIntensity": 0.9,
+        "lightMode": "reference",
+        "renderCalls": 1003,
+        "renderTriangles": 437156,
+        "memoryGeometries": 807,
+        "memoryTextures": 24,
+        "programCount": 30,
+        "cameraPosition": [
+          27.62364917599875,
+          21.844550268053453,
+          27.623649175998754
+        ],
+        "cameraTarget": [
+          0,
+          10.810017262455077,
+          8.881784197001252e-16
+        ],
+        "cameraFov": 42,
+        "status": "高模就绪 · 拖拽检视"
+      }
+    },
+    {
+      "id": "huanghe",
+      "elapsedMs": 3451,
+      "diagnostics": {
+        "activeId": "huanghe",
+        "modelName": "huanghe-highmodel-root",
+        "runtimeLod": "lod2",
+        "ready": true,
+        "loadError": false,
+        "degraded": false,
+        "failureReason": null,
+        "assetState": "ready",
+        "partCount": 11,
+        "selectedPart": null,
+        "explodedAmount": 0,
+        "qualityProfile": "mobile",
+        "pixelRatioCap": 1,
+        "appliedPixelRatio": 1,
+        "adaptiveLevel": 0,
+        "shadowMapSize": 768,
+        "shadowTechnique": "pcf",
+        "shadowRadius": 1,
+        "shadowBlurSamples": 4,
+        "toneMappingExposure": 0.98,
+        "environmentIntensity": 0.9,
+        "lightMode": "reference",
+        "renderCalls": 515,
+        "renderTriangles": 1414615,
+        "memoryGeometries": 458,
+        "memoryTextures": 36,
+        "programCount": 30,
+        "cameraPosition": [
+          53.824582590086365,
+          29.132538114054192,
+          24.087535746849447
+        ],
+        "cameraTarget": [
+          0.0010574618306096184,
+          13.894615881239863,
+          4.986180357491321e-10
+        ],
+        "cameraFov": 42,
+        "status": "高模就绪 · 拖拽检视"
+      }
+    },
+    {
+      "id": "tengwang",
+      "elapsedMs": 3289,
+      "diagnostics": {
+        "activeId": "tengwang",
+        "modelName": "tengwang-highmodel-root",
+        "runtimeLod": "lod2",
+        "ready": true,
+        "loadError": false,
+        "degraded": false,
+        "failureReason": null,
+        "assetState": "ready",
+        "partCount": 17,
+        "selectedPart": null,
+        "explodedAmount": 0,
+        "qualityProfile": "mobile",
+        "pixelRatioCap": 1,
+        "appliedPixelRatio": 1,
+        "adaptiveLevel": 0,
+        "shadowMapSize": 768,
+        "shadowTechnique": "pcf",
+        "shadowRadius": 1,
+        "shadowBlurSamples": 4,
+        "toneMappingExposure": 0.98,
+        "environmentIntensity": 0.9,
+        "lightMode": "reference",
+        "renderCalls": 498,
+        "renderTriangles": 109694,
+        "memoryGeometries": 739,
+        "memoryTextures": 45,
+        "programCount": 36,
+        "cameraPosition": [
+          51.025898677726396,
+          21.128089014018276,
+          18.671967896224036
+        ],
+        "cameraTarget": [
+          1.7763568394002505e-15,
+          7.283266748376279,
+          0
+        ],
+        "cameraFov": 42,
+        "status": "高模就绪 · 拖拽检视"
+      }
+    },
+    {
+      "id": "yueyang",
+      "elapsedMs": 2487,
+      "diagnostics": {
+        "activeId": "yueyang",
+        "modelName": "yueyang-highmodel-root",
+        "runtimeLod": "lod2",
+        "ready": true,
+        "loadError": false,
+        "degraded": false,
+        "failureReason": null,
+        "assetState": "ready",
+        "partCount": 715,
+        "selectedPart": null,
+        "explodedAmount": 0,
+        "qualityProfile": "mobile",
+        "pixelRatioCap": 1,
+        "appliedPixelRatio": 1,
+        "adaptiveLevel": 0,
+        "shadowMapSize": 768,
+        "shadowTechnique": "pcf",
+        "shadowRadius": 1,
+        "shadowBlurSamples": 4,
+        "toneMappingExposure": 0.98,
+        "environmentIntensity": 0.9,
+        "lightMode": "reference",
+        "renderCalls": 1006,
+        "renderTriangles": 437182,
+        "memoryGeometries": 1411,
+        "memoryTextures": 33,
+        "programCount": 36,
+        "cameraPosition": [
+          27.62364917599875,
+          21.844550268053453,
+          27.623649175998754
+        ],
+        "cameraTarget": [
+          0,
+          10.810017262455077,
+          8.881784197001252e-16
+        ],
+        "cameraFov": 42,
+        "status": "高模就绪 · 拖拽检视"
+      }
+    }
+  ],
+  "batches": [
+    {
+      "batch": 1,
+      "final": {
+        "id": "yueyang",
+        "elapsedMs": 2334,
+        "diagnostics": {
+          "activeId": "yueyang",
+          "modelName": "yueyang-highmodel-root",
+          "runtimeLod": "lod2",
+          "ready": true,
+          "loadError": false,
+          "degraded": false,
+          "failureReason": null,
+          "assetState": "ready",
+          "partCount": 715,
+          "selectedPart": null,
+          "explodedAmount": 0,
+          "qualityProfile": "mobile",
+          "pixelRatioCap": 1,
+          "appliedPixelRatio": 1,
+          "adaptiveLevel": 0,
+          "shadowMapSize": 768,
+          "shadowTechnique": "pcf",
+          "shadowRadius": 1,
+          "shadowBlurSamples": 4,
+          "toneMappingExposure": 0.98,
+          "environmentIntensity": 0.9,
+          "lightMode": "reference",
+          "renderCalls": 1006,
+          "renderTriangles": 437164,
+          "memoryGeometries": 1411,
+          "memoryTextures": 33,
+          "programCount": 36,
+          "cameraPosition": [
+            27.62364917599875,
+            21.844550268053453,
+            27.623649175998754
+          ],
+          "cameraTarget": [
+            0,
+            10.810017262455077,
+            8.881784197001252e-16
+          ],
+          "cameraFov": 42,
+          "status": "高模就绪 · 拖拽检视"
+        }
+      }
+    },
+    {
+      "batch": 2,
+      "final": {
+        "id": "yueyang",
+        "elapsedMs": 2384,
+        "diagnostics": {
+          "activeId": "yueyang",
+          "modelName": "yueyang-highmodel-root",
+          "runtimeLod": "lod2",
+          "ready": true,
+          "loadError": false,
+          "degraded": false,
+          "failureReason": null,
+          "assetState": "ready",
+          "partCount": 715,
+          "selectedPart": null,
+          "explodedAmount": 0,
+          "qualityProfile": "mobile",
+          "pixelRatioCap": 1,
+          "appliedPixelRatio": 1,
+          "adaptiveLevel": 0,
+          "shadowMapSize": 768,
+          "shadowTechnique": "pcf",
+          "shadowRadius": 1,
+          "shadowBlurSamples": 4,
+          "toneMappingExposure": 0.98,
+          "environmentIntensity": 0.9,
+          "lightMode": "reference",
+          "renderCalls": 1006,
+          "renderTriangles": 437182,
+          "memoryGeometries": 1411,
+          "memoryTextures": 33,
+          "programCount": 36,
+          "cameraPosition": [
+            27.62364917599875,
+            21.844550268053453,
+            27.623649175998754
+          ],
+          "cameraTarget": [
+            0,
+            10.810017262455077,
+            8.881784197001252e-16
+          ],
+          "cameraFov": 42,
+          "status": "高模就绪 · 拖拽检视"
+        }
+      }
+    },
+    {
+      "batch": 3,
+      "final": {
+        "id": "yueyang",
+        "elapsedMs": 2361,
+        "diagnostics": {
+          "activeId": "yueyang",
+          "modelName": "yueyang-highmodel-root",
+          "runtimeLod": "lod2",
+          "ready": true,
+          "loadError": false,
+          "degraded": false,
+          "failureReason": null,
+          "assetState": "ready",
+          "partCount": 715,
+          "selectedPart": null,
+          "explodedAmount": 0,
+          "qualityProfile": "mobile",
+          "pixelRatioCap": 1,
+          "appliedPixelRatio": 1,
+          "adaptiveLevel": 0,
+          "shadowMapSize": 768,
+          "shadowTechnique": "pcf",
+          "shadowRadius": 1,
+          "shadowBlurSamples": 4,
+          "toneMappingExposure": 0.98,
+          "environmentIntensity": 0.9,
+          "lightMode": "reference",
+          "renderCalls": 1006,
+          "renderTriangles": 437360,
+          "memoryGeometries": 1411,
+          "memoryTextures": 33,
+          "programCount": 36,
+          "cameraPosition": [
+            27.62364917599875,
+            21.844550268053453,
+            27.623649175998754
+          ],
+          "cameraTarget": [
+            0,
+            10.810017262455077,
+            8.881784197001252e-16
+          ],
+          "cameraFov": 42,
+          "status": "高模就绪 · 拖拽检视"
+        }
+      }
+    }
+  ],
+  "rapidSwitch": {
+    "id": "yueyang",
+    "elapsedMs": 2606,
+    "diagnostics": {
+      "activeId": "yueyang",
+      "modelName": "yueyang-highmodel-root",
+      "runtimeLod": "lod2",
+      "ready": true,
+      "loadError": false,
+      "degraded": false,
+      "failureReason": null,
+      "assetState": "ready",
+      "partCount": 715,
+      "selectedPart": null,
+      "explodedAmount": 0,
+      "qualityProfile": "mobile",
+      "pixelRatioCap": 1,
+      "appliedPixelRatio": 1,
+      "adaptiveLevel": 0,
+      "shadowMapSize": 768,
+      "shadowTechnique": "pcf",
+      "shadowRadius": 1,
+      "shadowBlurSamples": 4,
+      "toneMappingExposure": 0.98,
+      "environmentIntensity": 0.9,
+      "lightMode": "reference",
+      "renderCalls": 1006,
+      "renderTriangles": 437360,
+      "memoryGeometries": 1411,
+      "memoryTextures": 33,
+      "programCount": 36,
+      "cameraPosition": [
+        27.62364917599875,
+        21.844550268053453,
+        27.623649175998754
+      ],
+      "cameraTarget": [
+        0,
+        10.810017262455077,
+        8.881784197001252e-16
+      ],
+      "cameraFov": 42,
+      "status": "高模就绪 · 拖拽检视"
+    }
+  },
+  "ok": false,
+  "failure": "Error: Browser errors: Failed to load resource: the server responded with a status of 404 (File not found)"
+}

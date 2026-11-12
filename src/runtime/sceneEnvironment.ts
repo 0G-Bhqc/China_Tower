@@ -1188,6 +1188,9 @@ export function createSceneEnvironment(
   const hdriLoader = new RGBELoader();
   const hdriTextures = new Map<PavilionId, THREE.Texture>();
   const hdriEnvironments = new Map<PavilionId, THREE.Texture>();
+  const hdriTargets = new Map<PavilionId, THREE.WebGLRenderTarget>();
+  const skyLoads = new Map<PavilionId, Promise<void>>();
+  let environmentDisposed = false;
   const skyMeshes = new Map<PavilionId, Sky>();
 
   // --- Terrace plaza (near field) --------------------------------------
@@ -1829,23 +1832,45 @@ export function createSceneEnvironment(
   }
 
   async function loadTowerSky(id: PavilionId): Promise<void> {
+    if (environmentDisposed || hdriEnvironments.has(id)) return;
+    const existing = skyLoads.get(id);
+    if (existing) return existing;
+    const task = loadTowerSkyInternal(id);
+    skyLoads.set(id, task);
+    try {
+      await task;
+    } finally {
+      if (skyLoads.get(id) === task) skyLoads.delete(id);
+    }
+  }
+
+  async function loadTowerSkyInternal(id: PavilionId): Promise<void> {
     const config = TOWER_SKIES[id];
     try {
       const texture = await hdriLoader.loadAsync(config.file);
+      if (environmentDisposed) {
+        texture.dispose();
+        return;
+      }
       texture.mapping = THREE.EquirectangularReflectionMapping;
       hdriTextures.set(id, texture);
-      const environment = pmremGenerator.fromEquirectangular(texture).texture;
+      const target = pmremGenerator.fromEquirectangular(texture);
+      hdriTargets.set(id, target);
+      const environment = target.texture;
       hdriEnvironments.set(id, environment);
       if (activePavilion === id) {
         const sky = ensureSky(id);
         applyTowerLook(id, PHOTO_BACKDROP ? texture : null, environment, PHOTO_BACKDROP ? undefined : sky);
       }
     } catch (error) {
+      if (environmentDisposed) return;
       console.warn(`[sceneEnvironment] HDRI unavailable for ${id}, using physical sky fallback.`, error);
       const fallbackScene = new THREE.Scene();
       const sky = ensureSky(id);
       fallbackScene.add(sky);
-      const fallbackEnvironment = pmremGenerator.fromScene(fallbackScene, 0.04).texture;
+      const fallbackTarget = pmremGenerator.fromScene(fallbackScene, 0.04);
+      hdriTargets.set(id, fallbackTarget);
+      const fallbackEnvironment = fallbackTarget.texture;
       fallbackScene.remove(sky);
       hdriEnvironments.set(id, fallbackEnvironment);
       if (activePavilion === id) applyTowerLook(id, null, fallbackEnvironment, sky);
@@ -2173,6 +2198,7 @@ async function loadPackageInternal(id: PavilionId): Promise<void> {
     setMood,
     update,
     dispose: () => {
+      environmentDisposed = true;
       loadController?.abort();
       if (water) {
         (water.material as THREE.ShaderMaterial).uniforms.waterNormals?.value?.dispose?.();
@@ -2180,7 +2206,7 @@ async function loadPackageInternal(id: PavilionId): Promise<void> {
         disposeMaterial(water.material);
       }
       for (const texture of hdriTextures.values()) texture.dispose();
-      for (const environment of hdriEnvironments.values()) environment.dispose();
+      for (const target of hdriTargets.values()) target.dispose();
       stoneTextures.albedo.dispose();
       stoneTextures.roughness.dispose();
       stoneTextures.normal.dispose();

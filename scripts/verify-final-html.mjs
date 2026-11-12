@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { access, readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { verifyRuntimeAssets } from './verify-runtime-assets.mjs';
 
 const workspace = resolve(import.meta.dirname, '..');
 const dist = resolve(workspace, 'dist');
@@ -44,4 +45,5 @@ for (const file of release.files) {
   const hash = createHash('sha256').update(contents).digest('hex');
   assert(hash === file.sha256, `Release hash mismatch: ${file.path}`);
 }
+await verifyRuntimeAssets(dist);
 console.log(`Directory deployment contract OK: ${release.files.length} hashed files, ${glbs.length} GLBs, verified entry assets.`);

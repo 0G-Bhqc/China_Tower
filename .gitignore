@@ -40,6 +40,10 @@ scripts/*
 !scripts/shot-screenshots.mjs
 !scripts/shot-judge.mjs
 !scripts/shot-judge.test.mjs
+!scripts/check-lifecycle.mjs
+!scripts/verify-runtime-assets.mjs
+!scripts/verify-runtime-assets.test.mjs
+!scripts/check-browser-fixtures.test.mjs
 
 # Editor / temp backups
 *.bak.*

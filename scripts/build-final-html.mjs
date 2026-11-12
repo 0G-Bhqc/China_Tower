@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
+import { verifyRuntimeAssets } from './verify-runtime-assets.mjs';
 
 const workspace = resolve(import.meta.dirname, '..');
 const dist = resolve(workspace, 'dist');
@@ -43,6 +44,8 @@ for (const file of await walk(dist)) {
 }
 try { await readdir(resolve(dist, 'assets', 'feiyun-runtime')); await rm(resolve(dist, 'assets', 'feiyun-runtime'), { recursive: true, force: true }); } catch { /* already absent */ }
 console.log(`Pruned ${pruned.length} archived/review GLBs from dist (${pruned.join(', ').slice(0, 160)}…)`);
+const runtime = await verifyRuntimeAssets(dist);
+console.log(`Verified ${runtime.checked} required runtime assets against the source manifest and pinned bundle.`);
 const files = (await walk(dist)).filter((file) => file !== manifestPath);
 const inventory = await Promise.all(files.map(async (file) => {
   const [contents, info] = await Promise.all([readFile(file), stat(file)]);
