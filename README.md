@@ -103,6 +103,8 @@ DEPLOY_BASE=/towers/ pnpm deploy   # 子路径部署（首尾斜杠都要有）
 
 ## 质量与调试参数
 
+2026-11-12 本地验证：TypeScript 类型检查通过，运行时资产与桌面浏览器夹具测试共 8 项通过。发布包清单中 29 个文件的 SHA-256 均匹配，构建时记录的 46 个源码和配置文件摘要与当前工作树一致。浏览器测试使用本机 Chrome；手机真机性能尚未验收。详情见 [发布验收记录](artifacts/acceptance/release-20261112/README.md)。
+
 - 默认：设备检测自动选择 Standard 或 Mobile；`?quality=hero|standard|mobile` 可强制档位（hero 加载滕王阁大师版烘焙 GLB）。
 - `?pavilion=yueyang|huanghe|tengwang` — 直接打开指定楼阁
 - `?view=front|three-quarter|...|low-angle` — 固定审查视角
