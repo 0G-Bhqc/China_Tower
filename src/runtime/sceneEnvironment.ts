@@ -7,6 +7,7 @@ import { Water } from 'three/examples/jsm/objects/Water.js';
 import type { PavilionId } from '../createPavilionGalleryModel';
 import { getSceneSpec, type SceneLayerId, type SceneMood } from './sceneCatalog';
 import { assetUrl, isAbortError, loadVerifiedGlb } from './loadVerifiedGlb';
+import { disposeObjectDeep } from './deepDispose';
 import { createStoneSurfaceTextures, createRockSurfaceTextures, setWorldRepeat } from './proceduralSurfaces';
 import { recolorMeshSurfaces, type SemanticPalette } from './semanticSurfaceRecolor';
 import { createDistantRanges } from './distantRanges';
@@ -2047,10 +2048,11 @@ async function loadPackageInternal(id: PavilionId): Promise<void> {
     loadController = controller;
     try {
       const gltf = await loadVerifiedGlb(spec.packageUrl, { signal: controller.signal });
-      if (controller.signal.aborted || activePavilion !== id) return;
       const packageRoot = gltf.scene;
       if (controller.signal.aborted || activePavilion !== id) {
-        disposeObjectTree(packageRoot);
+        // GLB packages own their parsed textures. A shallow teardown leaves
+        // those atlases resident after a cancelled pavilion switch.
+        disposeObjectDeep(packageRoot);
         return;
       }
       packageRoot.name = `${id}-source-scene-package`;
@@ -2245,7 +2247,7 @@ async function loadPackageInternal(id: PavilionId): Promise<void> {
       birdFlock.group.traverse((object) => {
         if (object instanceof THREE.Mesh) object.geometry.dispose();
       });
-      for (const packageRoot of packageRoots.values()) disposeObjectTree(packageRoot);
+      for (const packageRoot of packageRoots.values()) disposeObjectDeep(packageRoot);
       packagePromises.clear();
       packageRoots.clear();
       pmremGenerator.dispose();
