@@ -2250,6 +2250,15 @@ async function loadPackageInternal(id: PavilionId): Promise<void> {
       for (const packageRoot of packageRoots.values()) disposeObjectDeep(packageRoot);
       packagePromises.clear();
       packageRoots.clear();
+      // Each procedural Sky owns a box geometry and shader material. Removing
+      // the environment root detaches these meshes, but does not release their
+      // GPU allocations. Sky instances are cached per pavilion, so dispose
+      // every cached variant when the runtime itself is torn down.
+      for (const sky of skyMeshes.values()) {
+        sky.geometry.dispose();
+        sky.material.dispose();
+      }
+      skyMeshes.clear();
       pmremGenerator.dispose();
       scene.remove(root);
     },
