@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { disposeObjectDeep } from './deepDispose';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
@@ -27,15 +28,6 @@ export function isAbortError(error: unknown): boolean {
 export function assetUrl(path: string): string {
   const base = import.meta.env.BASE_URL || '/';
   return `${base.replace(/\/?$/, '/')}${path.replace(/^\//, '')}`;
-}
-
-function disposeScene(scene: THREE.Object3D): void {
-  scene.traverse((object) => {
-    if (!(object instanceof THREE.Mesh)) return;
-    object.geometry.dispose();
-    const materials = Array.isArray(object.material) ? object.material : [object.material];
-    for (const material of materials) material.dispose();
-  });
 }
 
 async function responseBuffer(response: Response, options: PavilionModelLoadOptions): Promise<ArrayBuffer> {
@@ -102,7 +94,7 @@ export async function parseGlbBuffer(
   const baseUrl = new URL('.', new URL(url, window.location.href)).href;
   const gltf = await loader.parseAsync(buffer, baseUrl);
   if (signal?.aborted) {
-    disposeScene(gltf.scene);
+    disposeObjectDeep(gltf.scenes);
     throw abortError();
   }
   // GLB atlases default to anisotropy 1, so dense high-contrast patterns

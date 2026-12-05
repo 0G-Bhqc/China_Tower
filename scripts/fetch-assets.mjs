@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { verifyRuntimeAssets } from './verify-runtime-assets.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const REPO = '0G-Bhqc/China_Tower';
@@ -14,6 +15,7 @@ const ZIP = 'asset-pack-v1.zip';
 const MARKER = join(ROOT, 'public', 'assets', '.asset-pack-v1.ok');
 
 if (existsSync(MARKER) && !process.argv.includes('--force')) {
+  await verifyRuntimeAssets(join(ROOT, 'public'));
   console.log('资产已就绪 (public/assets/.asset-pack-v1.ok 存在), 加 --force 可重拉。');
   process.exit(0);
 }
@@ -41,6 +43,7 @@ const localZip = join(publicDir, ZIP);
 copyFileSync(zipPath, localZip);
 execFileSync('tar', ['-xf', ZIP], { cwd: publicDir });
 rmSync(localZip, { force: true });
+await verifyRuntimeAssets(publicDir);
 writeFileSync(MARKER, `${TAG} ${actual}\n`);
 rmSync(work, { recursive: true, force: true });
 console.log('资产就绪, 可以 pnpm dev 了。');

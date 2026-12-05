@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { disposeObjectDeep } from './runtime/deepDispose';
 import { selectAvailableLod, type RuntimeLod } from './runtime/DeviceQualityProfile';
 import { assetUrl, isAbortError, loadVerifiedGlb, type PavilionModelLoadOptions } from './runtime/loadVerifiedGlb';
 import { registerPavilionAssembly } from './runtime/PavilionAssemblyRuntime';
@@ -116,14 +117,30 @@ export function createYueyangTowerNativeModel(loadOptions: PavilionModelLoadOpti
 
   const loadStage = (): void => {
     const stage = stages[stageIndex++];
+    let pendingAssembly: THREE.Group | null = null;
     loadVerifiedGlb(stage.url, loadOptions)
       .then((gltf) => {
         const assembly = gltf.scene;
+        pendingAssembly = assembly;
+        // A fetch may resolve just before a pavilion switch aborts the
+        // request. Do not prepare or retain a parsed scene that can no
+        // longer become the active model.
+        if (loadOptions.signal?.aborted) {
+          disposeObjectDeep(assembly);
+          pendingAssembly = null;
+          return;
+        }
         assembly.name = 'yueyang-highmodel-complete-tower';
         root.userData.runtimeLod = stage.lod;
         prepareHighModel(assembly);
+        if (loadOptions.signal?.aborted) {
+          disposeObjectDeep(assembly);
+          pendingAssembly = null;
+          return;
+        }
         registerPavilionAssembly(root, assembly, 'yueyang');
         root.add(assembly);
+        pendingAssembly = null;
         // No runtime plaque: the helmet roof offers no honest wall to hang it
         // on and a floating board read worse than none.
         root.userData.highModelReady = true;
@@ -131,6 +148,10 @@ export function createYueyangTowerNativeModel(loadOptions: PavilionModelLoadOpti
         window.dispatchEvent(new CustomEvent('china-towers-model-ready', { detail: 'yueyang' }));
       })
       .catch((error: unknown) => {
+        if (pendingAssembly) {
+          disposeObjectDeep(pendingAssembly);
+          pendingAssembly = null;
+        }
         if (isAbortError(error)) return;
         if (stageIndex < stages.length) {
           console.warn(`Yueyang GLB ${stage.url} failed, degrading LOD.`, error);

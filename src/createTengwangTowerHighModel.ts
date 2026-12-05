@@ -1,3 +1,4 @@
+import { disposeObjectDeep } from './runtime/deepDispose';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { detectDeviceQualityProfile, selectAvailableLod, type RuntimeLod } from './runtime/DeviceQualityProfile';
@@ -314,6 +315,11 @@ function calibratedMaterial(source: THREE.Material): THREE.Material {  // Always
   clone.opacity = 1;
   clone.depthWrite = true;
   if (clone instanceof THREE.MeshStandardMaterial || clone instanceof THREE.MeshPhysicalMaterial) {
+    // The web master exports two base-color maps with texCoord = UINT32_MAX
+    // and no UV attributes. Three's shader only declares uv through uv3.
+    if (clone.map && ![0, 1, 2, 3].includes(clone.map.channel)) {
+      clone.map = null;
+    }
     clone.roughness = Math.min(clone.roughness, 0.5);
     clone.metalness = Math.min(clone.metalness, 0.05);
     if (clone instanceof THREE.MeshPhysicalMaterial) {
@@ -676,9 +682,11 @@ export function createTengwangTowerHighModel(loadOptions: PavilionModelLoadOptio
 
   const loadStage = (): void => {
     const stage = stages[stageIndex++];
+    let pendingAssembly: THREE.Group | null = null;
     loadVerifiedGlb(stage.url, loadOptions)
       .then(async (gltf) => {
         const assembly = gltf.scene;
+        pendingAssembly = assembly;
         assembly.name = 'tengwang-highmodel-admitted-core';
         root.userData.runtimeLod = stage.lod;
         // 大师版自带真几何与贴图, 不需要档位表面精修; 语义档需要。
@@ -686,8 +694,18 @@ export function createTengwangTowerHighModel(loadOptions: PavilionModelLoadOptio
         // Web 烘焙版已在预算内(0.78M < 3.2M): 准入直放, 只做材质合并降 draw call。
         if (stage.source === 'high-precision') {
           const budget = await admitHighPrecisionBudget(assembly);
+          if (loadOptions.signal?.aborted) {
+            disposeObjectDeep(assembly);
+            pendingAssembly = null;
+            return;
+          }
           const drawMeshes = mergeAssemblyByMaterial(assembly);
           console.info(`[Tengwang] ${budget}; merged to ${drawMeshes} draw meshes.`);
+        }
+        if (loadOptions.signal?.aborted) {
+          disposeObjectDeep(assembly);
+          pendingAssembly = null;
+          return;
         }
         registerPavilionAssembly(root, assembly, 'tengwang');
         if (assembly.userData.focusBounds instanceof THREE.Box3) {
@@ -695,13 +713,15 @@ export function createTengwangTowerHighModel(loadOptions: PavilionModelLoadOptio
           if (stage.plaques) attachPlaques(root, assembly);
         }
         root.add(assembly);
+        pendingAssembly = null;
         root.userData.highModelReady = true;
         root.userData.highModelSource = stage.source;
         console.log(`[Tengwang] Stage ready: ${stage.source} (${stage.url})`);
         window.dispatchEvent(new CustomEvent('china-towers-model-ready', { detail: 'tengwang' }));
       })
       .catch((error: unknown) => {
-        if (isAbortError(error)) return;
+        if (pendingAssembly) disposeObjectDeep(pendingAssembly);
+        if (isAbortError(error) || loadOptions.signal?.aborted) return;
         if (stageIndex < stages.length) {
           console.warn(`Tengwang GLB ${stage.url} failed, degrading.`, error);
           loadStage();

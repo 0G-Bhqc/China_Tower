@@ -69,6 +69,9 @@ declare global {
       lightMode: 'neutral' | 'grazing' | 'reference';
       renderCalls: number;
       renderTriangles: number;
+      memoryGeometries: number;
+      memoryTextures: number;
+      programCount: number;
       // Framing, exposed so probes can reason about the horizon instead of
       // guessing. Camera height is the single number that decides how a
       // distant skyline reads, and it is derived here from the model span
@@ -872,6 +875,9 @@ function activateModel(model: THREE.Group, spec: PavilionSpec) {
     lightMode,
     renderCalls: 0,
     renderTriangles: 0,
+    memoryGeometries: 0,
+    memoryTextures: 0,
+    programCount: 0,
     cameraPosition: [0, 0, 0],
     cameraTarget: [0, 0, 0],
     cameraFov: 0,
@@ -896,13 +902,16 @@ async function selectPavilion(id: PavilionId) {
   if (!spec || spec.id === activeSpec.id && activeModel) return;
   const requestSequence = ++selectionSequence;
   activeLoadController?.abort();
-  activeLoadController = new AbortController();
+  const loadController = new AbortController();
+  activeLoadController = loadController;
   if (activeModel) {
     getPavilionAssemblyRuntime(activeModel)?.dispose();
     scene.remove(activeModel);
     // Deep dispose: geometry + materials + every texture slot. The previous
     // shallow pass leaked the GLB atlases on every tower switch.
     disposeObjectDeep(activeModel);
+    activeModel = null;
+    window.activeModel = undefined;
   }
   cancelCueFlight();
   hideSceneReading();
@@ -952,6 +961,9 @@ async function selectPavilion(id: PavilionId) {
       lightMode,
       renderCalls: 0,
       renderTriangles: 0,
+      memoryGeometries: 0,
+      memoryTextures: 0,
+      programCount: 0,
       cameraPosition: [0, 0, 0],
       cameraTarget: [0, 0, 0],
       cameraFov: 0,
@@ -962,10 +974,13 @@ async function selectPavilion(id: PavilionId) {
     const factory = await loadPavilionFactory(spec);
     if (requestSequence !== selectionSequence || activeSpec.id !== spec.id) return;
     const model = factory({
-      signal: activeLoadController.signal,
-      onProgress: (progress) => window.dispatchEvent(new CustomEvent('china-towers-model-progress', {
-        detail: { id: spec.id, lod: activeModel?.userData.runtimeLod ?? 'lod0', ...progress },
-      })),
+      signal: loadController.signal,
+      onProgress: (progress) => {
+        if (requestSequence !== selectionSequence || loadController.signal.aborted) return;
+        window.dispatchEvent(new CustomEvent('china-towers-model-progress', {
+          detail: { id: spec.id, lod: activeModel?.userData.runtimeLod ?? 'lod0', ...progress },
+        }));
+      },
     });
     if (loadingFallback) {
       scene.remove(loadingFallback);
@@ -1050,7 +1065,8 @@ window.addEventListener('keydown', (event) => {
   }
 });
 window.addEventListener('china-towers-model-ready', (event) => {
-  if ((event as CustomEvent<string>).detail === activeSpec.id) {
+  if ((event as CustomEvent<string>).detail === activeSpec.id && activeModel &&
+      (activeModel.userData.highModelReady || activeModel.userData.highModelLoadError)) {
     frameModel();
     window.__CHINA_TOWERS_READY__ = true;
     if (window.__CHINA_TOWERS_UI__) {
@@ -1207,6 +1223,9 @@ function render() {
   if (window.__CHINA_TOWERS_DIAGNOSTICS__) {
     window.__CHINA_TOWERS_DIAGNOSTICS__.renderCalls = renderer.info.render.calls;
     window.__CHINA_TOWERS_DIAGNOSTICS__.renderTriangles = renderer.info.render.triangles;
+    window.__CHINA_TOWERS_DIAGNOSTICS__.memoryGeometries = renderer.info.memory.geometries;
+    window.__CHINA_TOWERS_DIAGNOSTICS__.memoryTextures = renderer.info.memory.textures;
+    window.__CHINA_TOWERS_DIAGNOSTICS__.programCount = renderer.info.programs?.length ?? 0;
     // toArray writes into the existing arrays — no per-frame allocation.
     camera.position.toArray(window.__CHINA_TOWERS_DIAGNOSTICS__.cameraPosition);
     controls.target.toArray(window.__CHINA_TOWERS_DIAGNOSTICS__.cameraTarget);

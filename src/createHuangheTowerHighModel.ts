@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { disposeObjectDeep } from './runtime/deepDispose';
 import { selectAvailableLod, type RuntimeLod } from './runtime/DeviceQualityProfile';
 import { assetUrl, isAbortError, loadVerifiedGlb, type PavilionModelLoadOptions } from './runtime/loadVerifiedGlb';
 import { registerPavilionAssembly } from './runtime/PavilionAssemblyRuntime';
@@ -124,14 +125,30 @@ export function createHuangheTowerHighModel(loadOptions: PavilionModelLoadOption
 
   const loadStage = (): void => {
     const stage = stages[stageIndex++];
+    let pendingAssembly: THREE.Group | null = null;
     loadVerifiedGlb(stage.url, loadOptions)
       .then((gltf) => {
         const assembly = gltf.scene;
+        pendingAssembly = assembly;
+        // A response can finish between the parser and this callback. An
+        // aborted selection must release that parsed scene before it becomes
+        // unreachable, matching the cleanup path used by Tengwang.
+        if (loadOptions.signal?.aborted) {
+          disposeObjectDeep(assembly);
+          pendingAssembly = null;
+          return;
+        }
         assembly.name = 'huanghe-highmodel-complete-tower';
         root.userData.runtimeLod = stage.lod;
         prepareHighModel(assembly);
+        if (loadOptions.signal?.aborted) {
+          disposeObjectDeep(assembly);
+          pendingAssembly = null;
+          return;
+        }
         registerPavilionAssembly(root, assembly, 'huanghe');
         root.add(assembly);
+        pendingAssembly = null;
         // No runtime plaque here: the GLB carries its own 黄鹤楼 board on the
         // top storey — an added one doubled it in the wrong spot.
         root.userData.highModelReady = true;
@@ -139,6 +156,10 @@ export function createHuangheTowerHighModel(loadOptions: PavilionModelLoadOption
         window.dispatchEvent(new CustomEvent('china-towers-model-ready', { detail: 'huanghe' }));
       })
       .catch((error: unknown) => {
+        if (pendingAssembly) {
+          disposeObjectDeep(pendingAssembly);
+          pendingAssembly = null;
+        }
         if (isAbortError(error)) return;
         if (stageIndex < stages.length) {
           console.warn(`Huanghe GLB ${stage.url} failed, degrading LOD.`, error);
