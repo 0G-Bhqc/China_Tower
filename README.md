@@ -2,17 +2,23 @@
 
 Three.js 中国楼阁高精度三维展示项目，包含岳阳楼、黄鹤楼、滕王阁三座经 DCC 高模解析的楼阁，以楼阁对应诗文为主叙事。
 
+[快速开始](#快速开始) · [部署](#部署成品) · [楼阁说明](#楼阁说明) · [验证结果](#质量与调试参数)
+
 ## 预览
 
 ![滕王阁 · 落日](docs/screenshots/tengwang.png)
 
-![岳阳楼](docs/screenshots/yueyang.png)
-
-![黄鹤楼](docs/screenshots/huanghe.png)
+| 岳阳楼 | 黄鹤楼 |
+| --- | --- |
+| ![岳阳楼](docs/screenshots/yueyang.png) | ![黄鹤楼](docs/screenshots/huanghe.png) |
 
 ## 快速开始
 
 ```bash
+# 克隆仓库并进入项目目录
+git clone https://github.com/0G-Bhqc/China_Tower.git
+cd China_Tower
+
 # 安装依赖
 pnpm install
 
@@ -104,6 +110,8 @@ DEPLOY_BASE=/towers/ pnpm deploy   # 子路径部署（首尾斜杠都要有）
 ## 质量与调试参数
 
 2026-11-12 本地验证：TypeScript 类型检查通过，运行时资产与桌面浏览器夹具测试共 8 项通过。发布包清单中 29 个文件的 SHA-256 均匹配，构建时记录的 46 个源码和配置文件摘要与当前工作树一致。浏览器测试使用本机 Chrome；手机真机性能尚未验收。详情见 [发布验收记录](artifacts/acceptance/release-20261112/README.md)。
+
+2026-12-05 本地验证（Windows，Node 24 / pnpm 10.12.4，`pnpm install --frozen-lockfile` 后）：`tsc --noEmit` 通过，`pnpm test:assets` 4 项通过，`pnpm test:browser` 4 项通过（Playwright Chromium）。手机真机性能尚未验收。
 
 - 默认：设备检测自动选择 Standard 或 Mobile；`?quality=hero|standard|mobile` 可强制档位（hero 加载滕王阁大师版烘焙 GLB）。
 - `?pavilion=yueyang|huanghe|tengwang` — 直接打开指定楼阁
