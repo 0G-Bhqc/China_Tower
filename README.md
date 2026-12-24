@@ -48,6 +48,19 @@ DEPLOY_BASE=/towers/ pnpm deploy   # 子路径部署（首尾斜杠都要有）
 
 把 `dist/` 整体搬到站点对应路径即可，JS/CSS 引用与运行时 `/assets` 拉取自动收敛到同一基座。详见 [docs/RELEASE.md](docs/RELEASE.md)。
 
+## 测试
+
+```bash
+pnpm test:assets            # 运行时资产核验器：9 个楼阁档位 + 3 个补充 GLB 的清单与 SHA-256 校验
+pnpm test:browser           # Playwright Chromium 夹具：三阁加载、LOD 回退、失败降级、切换竞态
+pnpm screenshots            # 重新生成 README 预览图
+pnpm verify:final-html      # 校验 dist 成品：资产清单与 HTML 契约
+```
+
+`test:assets` 与 `test:browser` 都用临时目录和程序生成的微型 GLB，不需要先跑 `pnpm assets` 下载约 350MB 运行时资产；CI（[.github/workflows/runtime-fixtures.yml](.github/workflows/runtime-fixtures.yml)）在推送、PR 和手动触发时执行 `tsc --noEmit` + 这两组测试。`test:browser` 依赖本机 Chromium，可用 `CHINA_TOWER_CHROMIUM_EXECUTABLE` 指定可执行文件路径。
+
+验收失败截图（`artifacts/**/*.failure.png`）只在本地留存用于排查，不随仓库分发；同目录的 JSON 报告与 README 仍受版本跟踪。
+
 ## 项目结构
 
 ```

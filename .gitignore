@@ -61,3 +61,6 @@ __pycache__/
 huanghe_textures/
 penglai_textures/
 tengwang_textures/
+
+# 验收失败截图（仅本地排查用，不进仓库；同目录的 JSON 报告与 README 仍随仓库跟踪）
+artifacts/**/*.failure.png
