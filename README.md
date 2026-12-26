@@ -1,5 +1,11 @@
 # 中国楼阁 · 高模 3D 藏品
 
+[![CI](https://github.com/0G-Bhqc/China_Tower/actions/workflows/runtime-fixtures.yml/badge.svg)](https://github.com/0G-Bhqc/China_Tower/actions/workflows/runtime-fixtures.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Code of conduct](https://img.shields.io/badge/Code%20of%20Conduct-Contributor%20Covenant-ff69b4.svg)](.github/CODE_OF_CONDUCT.md)
+[![Contributing](https://img.shields.io/badge/Contributing-Welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Security](https://img.shields.io/badge/Security-Policy-blue.svg)](SECURITY.md)
+
 Three.js 中国楼阁高精度三维展示项目，包含岳阳楼、黄鹤楼、滕王阁三座经 DCC 高模解析的楼阁，以楼阁对应诗文为主叙事。
 
 [快速开始](#快速开始) · [部署](#部署成品) · [楼阁说明](#楼阁说明) · [验证结果](#质量与调试参数)
@@ -133,6 +139,14 @@ pnpm verify:final-html      # 校验 dist 成品：资产清单与 HTML 契约
 - `?noshadow=1` / `?nobloom=1` — 关闭阴影 / 泛光（诊断用）
 - `?hideglb=1` — 隐藏 GLB 模型（诊断用）
 - `?noadapt=1` — 关闭运行时自适应降载
+
+## 社区与支持
+
+- 缺陷、功能建议与使用问题：[GitHub Issues](https://github.com/0G-Bhqc/China_Tower/issues)
+- 开发环境、测试要求与 PR 结构：[CONTRIBUTING.md](CONTRIBUTING.md)
+- 私密漏洞报告：[SECURITY.md](SECURITY.md)
+- 社区行为准则：[CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md)
+- 请勿在公开 issue 中发布凭据、私有部署配置或未经许可的模型资产。
 
 ## License
 
