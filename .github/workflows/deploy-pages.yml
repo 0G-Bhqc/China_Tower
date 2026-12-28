@@ -34,7 +34,7 @@ jobs:
       - name: Build static deployment bundle
         env:
           DEPLOY_BASE: /China_Tower/
-        run: pnpm deploy
+        run: pnpm run deploy
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
