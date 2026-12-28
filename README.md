@@ -2,9 +2,10 @@
 
 **在浏览器中游览岳阳楼、黄鹤楼与滕王阁：诗文叙事、多档 LOD、动态光照与水面，以及可复现的静态构建链路。**
 
-[查看预览](#预览) · [本地运行](#本地运行) · [构建与部署](#构建与部署) · [验收范围](#验收范围) · [资产与权利](#资产与权利)
+[在线体验](https://0g-bhqc.github.io/China_Tower/) · [查看预览](#预览) · [本地运行](#本地运行) · [构建与部署](#构建与部署) · [验收范围](#验收范围) · [资产与权利](#资产与权利)
 
 [![CI](https://github.com/0G-Bhqc/China_Tower/actions/workflows/runtime-fixtures.yml/badge.svg)](https://github.com/0G-Bhqc/China_Tower/actions/workflows/runtime-fixtures.yml)
+[![Pages](https://github.com/0G-Bhqc/China_Tower/actions/workflows/deploy-pages.yml/badge.svg)](https://0g-bhqc.github.io/China_Tower/)
 [![Node 22.12+](https://img.shields.io/badge/Node-22.12%2B-green.svg)](https://nodejs.org/)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
@@ -16,7 +17,7 @@
 
 项目包含 **3 座楼阁、每座 3 个 LOD，共 12 个运行时 GLB**，并以对应诗文组织观览路线。这里的 LOD 是渲染资产档位，不是建筑测绘精度声明。
 
-**目前没有在线 Demo。** 可按下方步骤在本地启动；运行时资产通过 GitHub Release `assets-v1` 分发，不是网页演示地址。
+**在线演示**：[**https://0g-bhqc.github.io/China_Tower/**](https://0g-bhqc.github.io/China_Tower/)（由 GitHub Actions 自动拉取 `assets-v1` 校验资产并部署至 GitHub Pages；首次加载高模 GLB 需稍候）。也可按下方步骤在本地启动。
 
 ## 本地运行
 

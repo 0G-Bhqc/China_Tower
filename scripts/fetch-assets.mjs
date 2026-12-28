@@ -38,10 +38,15 @@ console.log('校验通过, 解压到 public/assets/ ...');
 
 // Windows bsdtar 把路径里的 `C:` 当远程主机名（且系统临时目录与仓库常跨盘，
 // relative() 拿不到相对路径），先把 zip 拷进 public/ 再用纯相对文件名解压。
+// Linux GNU tar 不支持直接解 .zip，因此非 Windows 平台使用 unzip。
 const publicDir = join(ROOT, 'public');
 const localZip = join(publicDir, ZIP);
 copyFileSync(zipPath, localZip);
-execFileSync('tar', ['-xf', ZIP], { cwd: publicDir });
+if (process.platform === 'win32') {
+  execFileSync('tar', ['-xf', ZIP], { cwd: publicDir });
+} else {
+  execFileSync('unzip', ['-oq', ZIP], { cwd: publicDir });
+}
 rmSync(localZip, { force: true });
 await verifyRuntimeAssets(publicDir);
 writeFileSync(MARKER, `${TAG} ${actual}\n`);
