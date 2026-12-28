@@ -37,15 +37,17 @@ if (expected !== actual) throw new Error(`校验失败: 期望 ${expected}, 实�
 console.log('校验通过, 解压到 public/assets/ ...');
 
 // Windows bsdtar 把路径里的 `C:` 当远程主机名（且系统临时目录与仓库常跨盘，
-// relative() 拿不到相对路径），先把 zip 拷进 public/ 再用纯相对文件名解压。
-// Linux GNU tar 不支持直接解 .zip，因此非 Windows 平台使用 unzip。
+// relative() 拿不到相对路径），先把包拷进 public/ 再用纯相对文件名解压。
+// 兼容实际为 tar 归档或 zip 归档的发布包（按文件头魔数自动识别）。
 const publicDir = join(ROOT, 'public');
 const localZip = join(publicDir, ZIP);
 copyFileSync(zipPath, localZip);
-if (process.platform === 'win32') {
-  execFileSync('tar', ['-xf', ZIP], { cwd: publicDir });
-} else {
+const head = readFileSync(localZip).subarray(0, 2);
+const isZipMagic = head[0] === 0x50 && head[1] === 0x4b; // 'PK'
+if (isZipMagic && process.platform !== 'win32') {
   execFileSync('unzip', ['-oq', ZIP], { cwd: publicDir });
+} else {
+  execFileSync('tar', ['-xf', ZIP], { cwd: publicDir });
 }
 rmSync(localZip, { force: true });
 await verifyRuntimeAssets(publicDir);
