@@ -26,7 +26,7 @@ pnpm assets     # 从 Release 拉 350MB 运行时资产，SHA-256 校验
 pnpm dev
 ```
 
-没跑 `pnpm assets` 也能启动，缺 GLB 的楼阁会进降级模式（见 `loadVerifiedGlb`）。
+没跑 `pnpm assets` 也能启动，缺 GLB 的楼阁会进降级模式（见 `loadVerifiedGlb`）。第三方资产授权与 SHA-256 溯源见 [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md)。
 
 ## 维护者更新资产包
 

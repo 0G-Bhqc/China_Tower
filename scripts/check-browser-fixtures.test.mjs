@@ -28,28 +28,29 @@ let server, browser, base;
 before(async () => {
   server = await createServer({ configFile: false, server: { host: '127.0.0.1', port: 0, strictPort: false }, logLevel: 'error' });
   await server.listen();
-  base = `http://127.0.0.1:${server.httpServer.address().port}/?interactive=1&pavilion=yueyang&quality=mobile&lod=lod2&noadapt=1`;
+  base = `http://127.0.0.1:${server.httpServer.address().port}/?interactive=1&pavilion=yueyang&quality=mobile&lod=lod2&noadapt=1&debug=1`;
   browser = await chromium.launch({ executablePath: process.env.CHINA_TOWER_CHROMIUM_EXECUTABLE,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 });
 after(async () => { await browser?.close(); await server?.close(); });
 
-async function setup(t, handler) {
+async function setup(t, handler, targetUrl = base) {
   const page = await browser.newPage({ viewport: { width: 1000, height: 750 } });
   t.after(() => page.close());
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(String(error)));
   await page.route('**/*.glb', route => handler(route, new URL(route.request().url()).pathname));
-  await page.goto(base, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
   return { page, pageErrors };
 }
 const ok = route => route.fulfill({ status: 200, contentType: 'model/gltf-binary', body: fixture });
 async function settled(page, id, state = 'ready') {
   await page.waitForFunction(({ id, state }) => {
-    const s = window.__CHINA_TOWERS_DIAGNOSTICS__;
-    return window.__CHINA_TOWERS_READY__ === true && s?.activeId === id && s.ready && s.assetState === state;
+    const dbg = window.__CHINA_TOWERS_DEBUG__;
+    const s = dbg?.diagnostics;
+    return dbg?.ready === true && s?.activeId === id && s.ready && s.assetState === state;
   }, { id, state }, { timeout: 30000 });
-  return page.evaluate(() => ({ ...window.__CHINA_TOWERS_DIAGNOSTICS__ }));
+  return page.evaluate(() => ({ ...window.__CHINA_TOWERS_DEBUG__.diagnostics }));
 }
 
 test('fixture assets load all three towers', { timeout: 90000 }, async t => {
@@ -101,7 +102,7 @@ test('aborted delayed request cannot replace the latest tower', { timeout: 60000
   await settled(page, 'yueyang');
   await page.locator('[data-pavilion="huanghe"]').click();
   await requested;
-  const loading = await page.evaluate(() => ({ ready: window.__CHINA_TOWERS_READY__, ...window.__CHINA_TOWERS_DIAGNOSTICS__ }));
+  const loading = await page.evaluate(() => ({ ready: window.__CHINA_TOWERS_DEBUG__.ready, ...window.__CHINA_TOWERS_DEBUG__.diagnostics }));
   assert.equal(loading.activeId, 'huanghe');
   assert.equal(loading.ready, false);
   // The loading overlay intercepts pointer input; the existing numeric
@@ -113,4 +114,32 @@ test('aborted delayed request cannot replace the latest tower', { timeout: 60000
   const state = await settled(page, 'yueyang');
   assert.equal(state.degraded, false);
   assert.deepEqual(pageErrors, []);
+});
+
+test('debug globals are hidden without debug=1 and frozen with debug=1', { timeout: 60000 }, async t => {
+  const cleanUrl = base.replace('&debug=1', '');
+  const { page: cleanPage, pageErrors: cleanErrors } = await setup(t, ok, cleanUrl);
+  await cleanPage.waitForFunction(() => document.getElementById('loader')?.hidden === true, null, { timeout: 30000 });
+  const cleanGlobals = await cleanPage.evaluate(() => ({
+    debugSurface: window.__CHINA_TOWERS_DEBUG__,
+    chinaTowerKeys: Object.keys(window).filter(k => k.includes('CHINA_TOWERS')),
+  }));
+  assert.equal(cleanGlobals.debugSurface, undefined);
+  assert.deepEqual(cleanGlobals.chinaTowerKeys, []);
+  assert.deepEqual(cleanErrors, []);
+
+  const { page: debugPage, pageErrors: debugErrors } = await setup(t, ok, base);
+  const state = await settled(debugPage, 'yueyang');
+  assert.equal(state.ready, true);
+  const info = await debugPage.evaluate(() => ({
+    frozen: Object.isFrozen(window.__CHINA_TOWERS_DEBUG__),
+    diagFrozen: Object.isFrozen(window.__CHINA_TOWERS_DEBUG__.diagnostics),
+    ready: window.__CHINA_TOWERS_DEBUG__.ready,
+    chinaTowerKeys: Object.keys(window).filter(k => k.includes('CHINA_TOWERS')),
+  }));
+  assert.equal(info.frozen, true);
+  assert.equal(info.diagFrozen, true);
+  assert.equal(info.ready, true);
+  assert.deepEqual(info.chinaTowerKeys, ['__CHINA_TOWERS_DEBUG__']);
+  assert.deepEqual(debugErrors, []);
 });

@@ -9,7 +9,7 @@ const executablePath = process.env.CHINA_TOWER_CHROMIUM_EXECUTABLE;
 const cycles = Number(process.env.CHINA_TOWER_CYCLES ?? 10);
 if (!Number.isInteger(cycles) || cycles < 1) throw new Error('CHINA_TOWER_CYCLES must be positive');
 const url = new URL(base);
-for (const [key, value] of Object.entries({ interactive: '1', pavilion: 'yueyang', quality: 'mobile', lod: 'lod2', noadapt: '1' })) {
+for (const [key, value] of Object.entries({ interactive: '1', pavilion: 'yueyang', quality: 'mobile', lod: 'lod2', noadapt: '1', debug: '1' })) {
   url.searchParams.set(key, value);
 }
 const browser = await chromium.launch({ executablePath, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -22,11 +22,12 @@ const report = { url: url.toString(), cycles, browserVersion: browser.version(),
 async function settle(id) {
   const start = Date.now();
   await page.waitForFunction(expected => {
-    const state = window.__CHINA_TOWERS_DIAGNOSTICS__;
-    return window.__CHINA_TOWERS_READY__ === true && state?.activeId === expected && state.ready;
+    const dbg = window.__CHINA_TOWERS_DEBUG__;
+    const state = dbg?.diagnostics;
+    return dbg?.ready === true && state?.activeId === expected && state.ready;
   }, id, { timeout: 120000 });
   await page.waitForTimeout(300);
-  const state = await page.evaluate(() => ({ ...window.__CHINA_TOWERS_DIAGNOSTICS__, status: document.querySelector('#status')?.textContent ?? '' }));
+  const state = await page.evaluate(() => ({ ...window.__CHINA_TOWERS_DEBUG__.diagnostics, status: document.querySelector('#status')?.textContent ?? '' }));
   if (state.loadError || state.degraded || state.assetState !== 'ready') throw new Error(`${id}: ${JSON.stringify(state)}`);
   return { id, elapsedMs: Date.now() - start, diagnostics: state };
 }
@@ -57,7 +58,7 @@ try {
   await page.locator('[data-pavilion="yueyang"]').click();
   report.rapidSwitch = await settle('yueyang');
   await page.waitForTimeout(1000);
-  const latest = await page.evaluate(() => ({ ...window.__CHINA_TOWERS_DIAGNOSTICS__ }));
+  const latest = await page.evaluate(() => ({ ...window.__CHINA_TOWERS_DEBUG__.diagnostics }));
   if (latest.activeId !== 'yueyang' || latest.degraded) throw new Error('stale request replaced the final pavilion');
   if (errors.length) throw new Error(`Browser errors: ${errors[0]}`);
   const samples = report.batches.map(item => item.final.diagnostics);

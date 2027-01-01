@@ -28,8 +28,8 @@ let failed = 0;
 
 async function readState() {
   return page.evaluate(() => ({
-    ready: window.__CHINA_TOWERS_READY__ === true,
-    diag: window.__CHINA_TOWERS_DIAGNOSTICS__ ?? null,
+    ready: window.__CHINA_TOWERS_DEBUG__?.ready === true,
+    diag: window.__CHINA_TOWERS_DEBUG__?.diagnostics ?? null,
   }));
 }
 
@@ -41,8 +41,9 @@ async function settle(expectedId) {
   let waitFailed = false;
   try {
     await page.waitForFunction((id) => {
-      const diag = window.__CHINA_TOWERS_DIAGNOSTICS__;
-      return window.__CHINA_TOWERS_READY__ === true && diag && diag.activeId === id;
+      const dbg = window.__CHINA_TOWERS_DEBUG__;
+      const diag = dbg?.diagnostics;
+      return dbg?.ready === true && diag && diag.activeId === id;
     }, expectedId, { timeout: 120000 });
   } catch {
     waitFailed = true;
@@ -83,10 +84,11 @@ async function capture(name, expectedId) {
 }
 
 for (const id of PAVILIONS) {
-  const url = pavilionUrl(base, id);
-  console.log('shot:', id, url);
+  const url = new URL(pavilionUrl(base, id));
+  url.searchParams.set('debug', '1');
+  console.log('shot:', id, url.toString());
   arm();
-  await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+  await page.goto(url.toString(), { waitUntil: 'load', timeout: 60000 });
   await capture(id, id);
 }
 

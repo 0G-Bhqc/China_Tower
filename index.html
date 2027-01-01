@@ -130,61 +130,16 @@
 
     <script type="module" src="/src/main.ts"></script>
     <script>
-      // 书法进度笔: 一笔横划随 ratio 生长。落笔重按为圆首, 行笔中段起伏出飞白,
-      // 收锋 10% 渐细出尖。480x36 内部分辨率对应 240x18 显示尺寸。
-      const brushCanvas = document.getElementById('loader-brush');
-      const brushCtx = brushCanvas ? brushCanvas.getContext('2d') : null;
-      function brushHash(i, k) {
-        const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
-        return s - Math.floor(s);
-      }
-      function paintBrush(ratio) {
+      (function () {
+        const brushCanvas = document.getElementById('loader-brush');
+        const brushCtx = brushCanvas ? brushCanvas.getContext('2d') : null;
         if (!brushCtx || !brushCanvas) return;
-        const W = brushCanvas.width, H = brushCanvas.height, cy = H / 2;
+        const W = brushCanvas.width;
+        const H = brushCanvas.height;
         brushCtx.clearRect(0, 0, W, H);
-        // 纸槽: 未行笔处的浅痕, 让空笔也有位置。
         brushCtx.fillStyle = 'rgba(55,45,36,.13)';
-        brushCtx.fillRect(10, cy - 1.5, W - 20, 3);
-        const r = Math.max(0, Math.min(1, ratio || 0));
-        if (r <= 0.003) return;
-        const x0 = 16, x1 = 16 + (W - 32) * r;
-        // 落笔: 重按圆首。
-        brushCtx.fillStyle = '#241b12';
-        brushCtx.beginPath();
-        brushCtx.arc(x0, cy, 8, 0, Math.PI * 2);
-        brushCtx.fill();
-        // 行笔: 逐列铺笔锋, 列内按笔毫抖动取舍即飞白, 锋心深、笔腰淡。
-        let i = 0;
-        for (let x = x0 + 4; x <= x1; x += 4, i += 1) {
-          const t = (x - x0) / Math.max(1, x1 - x0);
-          const belly = 4 + 4.5 * Math.sin(Math.PI * Math.min(1, t * 1.12));
-          const taper = t > 0.9 ? 1 - (t - 0.9) / 0.1 : 1;
-          const hw = Math.max(1.2, belly * (0.35 + 0.65 * taper));
-          const edge = Math.ceil(hw);
-          for (let k = -edge; k <= edge; k += 1) {
-            const h = brushHash(i, k + 40);
-            if (h < 0.1 + t * 0.12) continue;
-            const core = Math.abs(k) < hw * 0.45;
-            brushCtx.fillStyle = core
-              ? 'rgba(36,27,18,.95)'
-              : 'rgba(54,42,28,' + (0.45 + h * 0.4).toFixed(2) + ')';
-            brushCtx.fillRect(x, cy + k * 1.6 - 0.8, 4.4, 1.7);
-          }
-        }
-      }
-      window.__CHINA_TOWERS_UI__ = {
-        setLoaderVisible(visible) {
-          const loader = document.getElementById('loader');
-          if (!loader) return;
-          loader.hidden = !visible;
-          loader.setAttribute('aria-hidden', String(!visible));
-        },
-        setLoaderProgress(ratio, statusText) {
-          paintBrush(ratio);
-          const status = document.getElementById('loader-status');
-          if (status && statusText) status.textContent = statusText;
-        }
-      };
+        brushCtx.fillRect(10, H / 2 - 1.5, W - 20, 3);
+      })();
     </script>
   </body>
 </html>

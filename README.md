@@ -99,7 +99,7 @@ pnpm deploy       # 构建、归档裁剪与契约校验
 
 ## 资产与权利
 
-[LICENSE](LICENSE) 适用于本项目代码与文档。**MIT 不自动覆盖外部 HDRI、纹理、GLB、场景包或鸟模型。**
+[LICENSE](LICENSE) 适用于本项目代码与文档。**MIT 不自动覆盖外部 HDRI、纹理、GLB、场景包或鸟模型。** 逐文件来源与 SHA-256 见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
 
 - HDRI、纹理小图、Draco 解码器与清单随仓库分发；大体量运行时 GLB 通过 Release `assets-v1` 分发。
 - GLB 清单中的来源路径和 SHA-256 用于追踪与完整性校验，**不等于再分发许可**。
