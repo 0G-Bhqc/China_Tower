@@ -127,6 +127,8 @@ test('debug globals are hidden without debug=1 and frozen with debug=1', { timeo
   assert.equal(cleanGlobals.debugSurface, undefined);
   assert.deepEqual(cleanGlobals.chinaTowerKeys, []);
   assert.deepEqual(cleanErrors, []);
+  // Close the first WebGL page before opening the second to avoid starving SwiftShader on CI.
+  await cleanPage.close();
 
   const { page: debugPage, pageErrors: debugErrors } = await setup(t, ok, base);
   const state = await settled(debugPage, 'yueyang');
